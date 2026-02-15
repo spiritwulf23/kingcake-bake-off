@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mardi-purple: #6B21A8;
+  --mardi-purple-light: #9333EA;
+  --mardi-green: #15803D;
+  --mardi-green-light: #22C55E;
+  --mardi-gold: #D4AF37;
+  --mardi-gold-light: #F4C430;
+  --mardi-black: #0C0A09;
+  --mardi-cream: #FEF3C7;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--mardi-black);
+  color: #fafafa;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--mardi-gold);
+  color: var(--mardi-black);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mardi-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--mardi-purple) 0%, var(--mardi-green) 50%, var(--mardi-gold) 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--mardi-purple-light) 0%, var(--mardi-green-light) 50%, var(--mardi-gold-light) 100%);
+}
+
+@layer components {
+  .gold-shimmer-text {
+    background: linear-gradient(90deg, #D4AF37 0%, #F4C430 25%, #D4AF37 50%, #F4C430 75%, #D4AF37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .mardi-border {
+    position: relative;
+  }
+
+  .mardi-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--mardi-purple), var(--mardi-green), var(--mardi-gold));
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .mardi-glow {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3), 0 0 60px rgba(147, 51, 234, 0.2);
+  }
+
+  .frame-break {
+    position: relative;
+  }
+
+  .frame-break::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 3px solid var(--mardi-gold);
+    border-radius: 8px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .frame-break:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .mardi-card {
+    background: linear-gradient(145deg, rgba(28, 25, 23, 0.9) 0%, rgba(12, 10, 9, 0.95) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .text-gradient-mardi {
+    background: linear-gradient(135deg, var(--mardi-purple-light), var(--mardi-green-light), var(--mardi-gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-mardi-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(21, 128, 61, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  }
+
+  .border-gradient-mardi {
+    border-image: linear-gradient(135deg, var(--mardi-purple), var(--mardi-green), var(--mardi-gold)) 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
